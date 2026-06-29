@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gajra Gears Pvt. Ltd. | Global Excellence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <style>
+        /* 1. ENTERPRISE INDUSTRIAL COLOR PALETTE & VARIABLES */
+        :root {
+            --bg: #FFFFFF;
+            --surface: #FFFFFF;
+            --surface-alt: #F8F9FA;
+            /* Crisp, clean industrial grey */
+            --border: #E2E8F0;
+            --primary: #0F172A;
+            /* Deep Slate/Charcoal for Authority */
+            --primary-light: #1E293B;
+            --secondary: #E11D48;
+            /* Precision Industrial Red */
+            --secondary-hover: #BE123C;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --white: #FFFFFF;
+
+            /* Elevation & Motion (Antigravity & Skill properties) */
+            --shadow-sm: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+            --shadow-hover: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+
+            --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* 2. RESET & BASE TYPOGRAPHY */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html.lenis,
+        html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            font-size: 1.125rem;
+            line-height: 1.65;
+        }
+
+        p {
+            max-width: 65ch;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Background Textures */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .ambient-glow {
+            position: fixed;
+            width: 80vw;
+            height: 80vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(15, 23, 42, 0.04) 0%, transparent 50%);
+            top: -40vw;
+            right: -40vw;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.8;
+        }
+
+        /* Fixed Background Gear */
+        .bg-gear {
+            position: fixed;
+            top: 15%;
+            right: -15%;
+            width: 70vw;
+            height: 70vw;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+            transform-origin: center center;
+            will-change: transform;
+        }
+
+        /* 3. GRID & SPACING SYSTEM */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            padding: 160px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bg-alt {
+            background-color: var(--surface-alt);
+            /* Subtle inner shadow for depth separation */
+            box-shadow: inset 0 1px 0 0 rgba(0, 0, 0, 0.02), inset 0 -1px 0 0 rgba(0, 0, 0, 0.02);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            /* Increased gap for structural breathing room */
+            align-items: start;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        /* 4. HEADINGS & HIERARCHY */
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--text-main);
+        }
+
+        h2 {
+            font-size: clamp(3rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 2vw, 2rem);
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        .section-header {
+            margin-bottom: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            font-weight: 400;
+            max-width: 65ch;
+            margin-top: -4px;
+        }
+
+        .eyebrow {
+            font-size: 0.875rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            display: block;
+            width: 48px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        /* 5. DYNAMIC NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            height: 96px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.5s var(--ease-snappy), height 0.5s var(--ease-snappy), box-shadow 0.5s var(--ease-snappy);
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: none;
+        }
+
+        nav.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            height: 72px;
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo dynamical transition */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 54px;
+            width: auto;
+            display: block;
+            transition: height 0.5s var(--ease-snappy), transform 0.3s var(--ease-snappy);
+            filter: none;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.02);
+        }
+
+        nav.scrolled .logo-img {
+            height: 40px;
+            filter: none;
+        }
+
+        .logo .logo-img {
+            height: 72px; /* Increased from 54px */
+        }
+
+        .logo .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        nav.scrolled .logo .logo-img {
+            height: 52px; /* Increased from 40px */
+        }
+
+        .logo-text {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            line-height: 1;
+            transition: font-size 0.5s var(--ease-snappy), color 0.3s ease;
+        }
+
+        nav.scrolled .logo-text {
+            font-size: 1.4rem;
+        }
+
+        .logo-fallback {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            transition: color 0.4s ease;
+        }
+
+        nav.scrolled .logo-fallback {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s var(--ease-snappy);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-links a.nav-cta {
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 2px;
+            transition: all 0.3s var(--ease-snappy);
+            box-shadow: var(--shadow-sm);
+        }
+
+        nav.scrolled .nav-links a.nav-cta {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .nav-links a.nav-cta::after {
+            display: none;
+        }
+
+        .nav-links a.nav-cta:hover {
+            background: var(--primary-light);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* 6. HERO SECTION */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: var(--primary);
+            background-image: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.8) 50%, rgba(15, 23, 42, 0.4) 100%), url('images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding-top: 96px;
+        }
+
+        .hero-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding-bottom: 80px;
+        }
+
+        .hero .eyebrow {
+            color: var(--secondary);
+            margin-bottom: 32px;
+            font-size: 1.125rem;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: clamp(4rem, 8vw, 6.5rem);
+            margin-bottom: 32px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+        }
+
+        .hero p {
+            color: #CBD5E1;
+            max-width: 700px;
+            font-size: 1.25rem;
+            margin-bottom: 48px;
+            line-height: 1.7;
+        }
+
+        /* Hero Buttons */
+        .hero-actions {
+            display: flex;
+            gap: 24px;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.4s var(--ease-snappy);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--white);
+            border: 2px solid var(--secondary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-hover);
+            border-color: var(--secondary-hover);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+            border-color: var(--white);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Trust Bar */
+        .hero-trust-bar {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            padding: 32px 40px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .trust-item:last-child {
+            border-right: none;
+        }
+
+        .trust-value {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--secondary);
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .trust-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #CBD5E1;
+            line-height: 1.4;
+        }
+
+        /* Initial Load States */
+        .hero h1 span,
+        .hero p,
+        .hero .eyebrow,
+        #h-actions,
+        .trust-item {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* 7. CARDS & COMPONENTS */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 48px;
+            border-radius: 4px;
+            transition: all 0.5s var(--ease-snappy);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            z-index: 1;
+        }
+
+        .card:hover {
+            border-color: var(--border);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            z-index: 2;
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            /* Consistent Industrial Image Aspect Ratio */
+            overflow: hidden;
+            border-radius: 2px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            margin-bottom: 8px;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--ease-smooth);
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .stat-block {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            margin-bottom: 24px;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            color: var(--primary);
+            background: var(--surface-alt);
+            border-radius: 2px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .tag {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 100%;
+            min-height: 600px;
+            overflow: hidden;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.5s var(--ease-snappy);
+        }
+
+        .image-container:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 8. MARQUEE */
+        .marquee-section {
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            background: var(--surface-alt);
+        }
+
+        .marquee-wrapper {
+            display: flex;
+            width: max-content;
+            animation: marquee 40s linear infinite;
+        }
+
+        .marquee-wrapper:hover {
+            animation-play-state: paused;
+        }
+
+        .marquee-item {
+            font-size: 1.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #94A3B8;
+            padding: 0 48px;
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            cursor: default;
+            transition: color 0.3s ease;
+        }
+
+        .marquee-item:hover {
+            color: var(--primary);
+        }
+
+        .marquee-item::after {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+        }
+
+        @keyframes marquee {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* 9. FOOTER */
+        .footer {
+            padding: 100px 0 40px;
+            background: var(--primary);
+            color: var(--white);
+            border-top: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer h4 {
+            color: var(--secondary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 32px;
+            font-weight: 800;
+        }
+
+        .footer p {
+            color: #94A3B8;
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-links a,
+        .footer-links span {
+            color: #94A3B8;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.125rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+            transform-origin: left;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(4px);
+        }
+
+        .large-footer-text {
+            font-size: 12vw;
+            font-weight: 900;
+            line-height: 0.8;
+            color: rgba(255, 255, 255, 0.02);
+            letter-spacing: -0.05em;
+            white-space: nowrap;
+            user-select: none;
+            position: absolute;
+            bottom: -2vw;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ANIMATIONS (SCROLL REVEALS) */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s var(--ease-smooth), transform 1s var(--ease-smooth);
+            will-change: opacity, transform;
+        }
+
+        .reveal-up.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+                padding: 24px 40px;
+            }
+
+            .trust-item:nth-child(2) {
+                border-right: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+                width: 100%;
+            }
+        }
+
+
+        /* ADVANCED ANIMATION ENHANCEMENTS */
+        .parallax-wrapper {
+            overflow: hidden;
+            border-radius: inherit;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card-img-wrapper img,
+        .image-container img {
+            height: 120%;
+            top: -10%;
+            will-change: transform;
+            transform: translateZ(0);
+        }
+
+        .card-img-wrapper,
+        .image-container {
+            transform: translateZ(0);
+        }
+
+        .slide-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s var(--ease-smooth), transform 1s var(--ease-smooth);
+            will-change: opacity, transform;
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 1s var(--ease-smooth), transform 1s var(--ease-smooth);
+            will-change: opacity, transform;
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 1s var(--ease-smooth), transform 1s var(--ease-smooth);
+            will-change: opacity, transform;
+        }
+
+        .slide-up.in-view,
+        .slide-in-left.in-view,
+        .slide-in-right.in-view {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        .stagger-word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s var(--ease-snappy), transform 0.8s var(--ease-snappy);
+        }
+
+        .stagger-word.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+    <div class="ambient-glow" data-speed="0.05"></div>
+
+    <svg class="bg-gear" viewBox="0 0 100 100">
+        <path
+            d="M35 2 L65 2 L65 18 L82 18 L82 34 L98 34 L98 66 L82 66 L82 82 L65 82 L65 98 L35 98 L35 82 L18 82 L18 66 L2 66 L2 34 L18 34 L18 18 L35 18 L35 2 Z"
+            fill="none" stroke="var(--primary)" stroke-width="0.5" />
+        <circle cx="50" cy="50" r="20" fill="none" stroke="var(--primary)" stroke-width="0.5" />
+        <circle cx="50" cy="50" r="10" fill="none" stroke="var(--primary)" stroke-width="0.5" />
+    </svg>
+
+    <nav id="nav">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="GAJRA GEARS" class="logo-img"
+                    onerror="this.style.display='none';">
+                <span class="logo-text">Gajra Gears</span>
+            </a>
+            <div class="nav-links">
+                <a href="#about">Company</a>
+                <a href="#rd">R&D Center</a>
+                <a href="#products">Engineering</a>
+                <a href="#infrastructure">Facilities</a>
+                <a href="#contact" class="nav-cta">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 16vw; font-weight: 900; color: rgba(255, 255, 255, 0.04); white-space: nowrap; pointer-events: none; z-index: 0; user-select: none; letter-spacing: -0.05em; line-height: 1;">GAJRA GEARS</div>
+        <div class="container hero-container">
+            <div class="hero-content" data-speed="0.15">
+                <div class="eyebrow" id="h-eye">OEM Gear Manufacturing Since 1962</div>
+                <h1 id="h-title">
+                    <span>Powering Global</span><br>
+                    <span>Heavy Industry.</span>
+                </h1>
+                <p id="h-desc">We engineer and manufacture high-precision transmission and differential gears for the
+                    world's most demanding commercial, agricultural, and off-highway applications.</p>
+
+                <div class="hero-actions" id="h-actions">
+                    <a href="#products" class="btn btn-primary">Explore Capabilities</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Engineering</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-trust-bar" id="h-trust">
+            <div class="container trust-grid">
+                <div class="trust-item">
+                    <span class="trust-value">60+</span>
+                    <span class="trust-label">Years of<br>Excellence</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-value">IATF</span>
+                    <span class="trust-label">16949<br>Certified</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-value">2000+</span>
+                    <span class="trust-label">Active Parts<br>Manufactured</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-value">Tier 1</span>
+                    <span class="trust-label">Supplier to<br>Global OEMs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="eyebrow">Corporate Legacy</p>
+                <h2>Six Decades of Innovation</h2>
+            </div>
+            <div class="grid-2">
+                <div class="reveal-up" data-speed="0.05">
+                    <p style="margin-bottom:24px;">Headquartered in Dewas, India, our vertically integrated facilities
+                        produce high-precision components that drive the automotive, agricultural, and industrial
+                        sectors worldwide.</p>
+                    <p style="margin-bottom:48px;">Combining deep engineering heritage with state-of-the-art CNC
+                        technology, we maintain an unwavering commitment to quality, serving OEMs across the US, EU, and
+                        South-East Asia.</p>
+                    <div class="grid-2">
+                        <div class="stat-block">
+                            <div class="stat-number">60+</div>
+                            <div class="stat-label">Years of Engineering</div>
+                        </div>
+                        <div class="stat-block">
+                            <div class="stat-number">2000+</div>
+                            <div class="stat-label">Active Part Mfg</div>
+                        </div>
+                        <div class="stat-block" style="margin-bottom:0">
+                            <div class="stat-number">40%</div>
+                            <div class="stat-label">Revenue from Exports</div>
+                        </div>
+                        <div class="stat-block" style="margin-bottom:0">
+                            <div class="stat-number">100</div>
+                            <div class="stat-label">New Products / Year</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-container reveal-up" data-speed="0.08">
+                    <img src="images/about-gears.webp" alt="Precision Gear Manufacturing"
+                        onerror="this.src='https://placehold.co/800x1000/F4F5F7/4A148C?text=Gear+Inspection'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rd" class="bg-alt">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="eyebrow">Engineering Excellence</p>
+                <h2>Future-Ready R&D</h2>
+            </div>
+            <div class="grid-2">
+                <div class="image-container reveal-up">
+                    <img src="images/rd-lab.png" alt="Gajra Gears R&D Center"
+                        onerror="this.src='https://placehold.co/800x600/FFFFFF/4A148C?text=R%26D+Capabilities'">
+                </div>
+                <div class="reveal-up">
+                    <h3 style="font-size:2rem;margin-bottom:24px;">Advanced Bevel Solutions</h3>
+                    <p style="margin-bottom:32px;">Our dedicated R&D center specializes in high-efficiency Crown Wheel
+                        and Pinion development using the Gleason 5-Cut and Coniflex systems. With a 100% On-Time
+                        achievement score for 2024-25, we ensure rapid prototyping to market-ready production.</p>
+                    <ul style="list-style:none; display:flex; flex-direction:column; gap:16px;">
+                        <li style="display:flex; gap:16px; align-items:center;">
+                            <span style="color:var(--secondary); font-weight:800; font-size:1.5rem;">&#x25A0;</span>
+                            Spiral & Hypoid Bevel Gears (DIN-8/9)
+                        </li>
+                        <li style="display:flex; gap:16px; align-items:center;">
+                            <span style="color:var(--secondary); font-weight:800; font-size:1.5rem;">&#x25A0;</span>
+                            Gleason Coniflex Straight Bevels
+                        </li>
+                        <li style="display:flex; gap:16px; align-items:center;">
+                            <span style="color:var(--secondary); font-weight:800; font-size:1.5rem;">&#x25A0;</span> 92%
+                            First-Time-Right Development Score
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="eyebrow">Core Capabilities</p>
+                <h2>Uncompromising Quality</h2>
+            </div>
+            <div class="grid-2">
+                <div class="card reveal-up">
+                    <div class="card-img-wrapper">
+                        <img src="images/transmission-gears.jpg" alt="Transmission Systems"
+                            onerror="this.src='https://placehold.co/800x600/F4F5F7/4A148C?text=Transmission+Gears'">
+                    </div>
+                    <h3>Transmission Systems</h3>
+                    <p>High-precision spur, helical, and cluster gears engineered for optimal torque transfer, minimal
+                        noise, and infinite durability across diverse vehicular platforms.</p>
+                    <div class="tag-group">
+                        <span class="tag">Gears up to 400mm</span>
+                        <span class="tag">Shafts up to 700mm</span>
+                        <span class="tag">DIN 6-9 / AGMA 7-10</span>
+                    </div>
+                </div>
+                <div class="card reveal-up">
+                    <div class="card-img-wrapper">
+                        <img src="images/differential-assembly.png" alt="Differential Assemblies"
+                            onerror="this.src='https://placehold.co/800x600/F4F5F7/4A148C?text=Differential+Assembly'">
+                    </div>
+                    <h3>Differential Assemblies</h3>
+                    <p>Precision-ground spiral bevel gear sets and crown wheel pinions crafted for extreme load
+                        capacities in severe off-highway and commercial environments.</p>
+                    <div class="tag-group">
+                        <span class="tag">Crown Wheels up to 500mm</span>
+                        <span class="tag">Straight Bevels</span>
+                        <span class="tag">Spider Kits & Housings</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="infrastructure" class="bg-alt">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="eyebrow">Manufacturing Matrix</p>
+                <h2>Scale Meets Precision</h2>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:80px">
+                <div class="card reveal-up"
+                    style="background:transparent; border:none; padding:0; border-top:2px solid var(--primary); border-radius:0; padding-top:32px; box-shadow:none;">
+                    <div class="card-img-wrapper" style="height:350px; margin-bottom:32px;">
+                        <img src="images/facility-transmission.jpg" alt="Transmission Facility"
+                            onerror="this.src='https://placehold.co/1000x600/FFFFFF/4A148C?text=Transmission+Facility'">
+                    </div>
+                    <div class="stat-number">315K</div>
+                    <div class="stat-label" style="color:var(--primary)">Built-Up Sq. Ft. — Transmission</div>
+                </div>
+                <div class="card reveal-up"
+                    style="background:transparent; border:none; padding:0; border-top:2px solid var(--primary); border-radius:0; padding-top:32px; box-shadow:none;">
+                    <div class="card-img-wrapper" style="height:350px; margin-bottom:32px;">
+                        <img src="images/facility-differential.jpg" alt="Differential Facility"
+                            onerror="this.src='https://placehold.co/1000x600/FFFFFF/4A148C?text=Differential+Facility'">
+                    </div>
+                    <div class="stat-number">160K</div>
+                    <div class="stat-label" style="color:var(--primary)">Built-Up Sq. Ft. — Differential</div>
+                </div>
+            </div>
+
+            <div class="reveal-up"
+                style="background:var(--primary); color:var(--white); padding:40px; border-radius:2px; margin-bottom:80px; display:flex; flex-direction:column; gap:16px;">
+                <p class="eyebrow" style="color:var(--secondary)">2025 Expansion Plan</p>
+                <h3 style="color:var(--white); font-size: 2rem;">Integrating an additional 81,000 sq. ft. plant</h3>
+                <p style="color:#D1C4E9; max-width:800px;">Optimizing operations at Gajra Differential to minimize
+                    material movement through highly efficient, integrated cell layouts under a single roof.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card reveal-up">
+                    <div class="card-img-wrapper" style="height:200px;">
+                        <img src="images/cnc-hobbing.png" alt="CNC Hobbing Machine"
+                            onerror="this.src='https://placehold.co/600x400/FFFFFF/4A148C?text=CNC+Hobbing'">
+                    </div>
+                    <h3>CNC Hobbing</h3>
+                    <p>13 advanced machines ensuring meticulous tooth generation for complex geometries up to 1000mm
+                        length.</p>
+                </div>
+                <div class="card reveal-up">
+                    <div class="card-img-wrapper" style="height:200px;">
+                        <img src="images/cnc-shaping.png" alt="CNC Shaping Machine"
+                            onerror="this.src='https://placehold.co/600x400/FFFFFF/4A148C?text=CNC+Shaping'">
+                    </div>
+                    <h3>CNC Shaping</h3>
+                    <p>12 high-productivity machines, including electronic guides for maximum manufacturing flexibility.
+                    </p>
+                </div>
+                <div class="card reveal-up">
+                    <div class="card-img-wrapper" style="height:200px;">
+                        <img src="images/cnc-grinder.png" alt="CNC Gear Grinder"
+                            onerror="this.src='https://placehold.co/600x400/FFFFFF/4A148C?text=CNC+Grinder'">
+                    </div>
+                    <h3>CNC Gear Grinders</h3>
+                    <p>6 Reishauer units delivering DIN-6 batch manufacturing consistency with zero-defect tolerances.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certs">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <p class="eyebrow">Global Validation</p>
+                <h2>Certified Excellence</h2>
+            </div>
+            <div class="grid-4">
+                <div class="card reveal-up" style="align-items:center; text-align:center;">
+                    <div class="card-img-wrapper"
+                        style="height:100px; border:none; background:transparent; margin-bottom:16px;">
+                        <img src="images/cert-iatf.jpg" alt="IATF 16949 Certificate"
+                            onerror="this.src='https://placehold.co/400x200/FFFFFF/4A148C?text=IATF'">
+                    </div>
+                    <h3 style="font-size:1.25rem;">IATF 16949</h3>
+                    <p style="font-size:0.875rem;">Automotive Quality</p>
+                </div>
+                <div class="card reveal-up" style="align-items:center; text-align:center;">
+                    <div class="card-img-wrapper"
+                        style="height:100px; border:none; background:transparent; margin-bottom:16px;">
+                        <img src="images/cert-iso14001.jpg" alt="ISO 14001 Certificate"
+                            onerror="this.src='https://placehold.co/400x200/FFFFFF/4A148C?text=ISO+14001'">
+                    </div>
+                    <h3 style="font-size:1.25rem;">ISO 14001</h3>
+                    <p style="font-size:0.875rem;">Environmental Management</p>
+                </div>
+                <div class="card reveal-up" style="align-items:center; text-align:center;">
+                    <div class="card-img-wrapper"
+                        style="height:100px; border:none; background:transparent; margin-bottom:16px;">
+                        <img src="images/cert-iso45001.jpg" alt="ISO 45001 Certificate"
+                            onerror="this.src='https://placehold.co/400x200/FFFFFF/4A148C?text=ISO+45001'">
+                    </div>
+                    <h3 style="font-size:1.25rem;">ISO 45001</h3>
+                    <p style="font-size:0.875rem;">Occupational Health</p>
+                </div>
+                <div class="card reveal-up" style="align-items:center; text-align:center;">
+                    <div class="card-img-wrapper"
+                        style="height:100px; border:none; background:transparent; margin-bottom:16px;">
+                        <img src="images/cert-eepc.jpg" alt="SQEP Award"
+                            onerror="this.src='https://placehold.co/400x200/FFFFFF/4A148C?text=SQEP'">
+                    </div>
+                    <h3 style="font-size:1.25rem;">SQEP Silver</h3>
+                    <p style="font-size:0.875rem;">Caterpillar Excellence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-section">
+        <div class="marquee-wrapper">
+            <div class="marquee-item">Caterpillar</div>
+            <div class="marquee-item">TAFE</div>
+            <div class="marquee-item">Walterscheid</div>
+            <div class="marquee-item">Force Motors</div>
+            <div class="marquee-item">Kessler Axles</div>
+            <div class="marquee-item">Eicher Tractors</div>
+            <div class="marquee-item">Krone</div>
+            <div class="marquee-item">Argo Tractors</div>
+            <div class="marquee-item">Regal Rexnord</div>
+            <div class="marquee-item">Terex India</div>
+            <div class="marquee-item">Voith</div>
+            <div class="marquee-item">Caterpillar</div>
+            <div class="marquee-item">TAFE</div>
+            <div class="marquee-item">Walterscheid</div>
+            <div class="marquee-item">Force Motors</div>
+        </div>
+    </div>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="images/logo.png" alt="GAJRA GEARS" class="logo-img"
+                        style="margin-bottom:32px; filter: brightness(0) invert(1);"
+                        onerror="this.outerHTML='<h3 style=\'color:var(--white);font-size:1.5rem;margin-bottom:32px;font-weight:800;letter-spacing:1px;\'>GAJRA GEARS</h3>'">
+                    <p>Precision engineered for the global standard since 1962. Delivering uncompromised quality to the
+                        world's leading OEMs.</p>
+                </div>
+                <div>
+                    <h4>Navigation</h4>
+                    <div class="footer-links">
+                        <a href="#about">Company Profile</a>
+                        <a href="#rd">R&D Center</a>
+                        <a href="#products">Engineering</a>
+                        <a href="#infrastructure">Manufacturing</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Headquarters</h4>
+                    <div class="footer-links">
+                        <span>Station Road,<br>Dewas - 455001,<br>Madhya Pradesh,<br>INDIA</span>
+                    </div>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <div class="footer-links">
+                        <a href="mailto:export@gajra.com">export@gajra.com</a>
+                        <a href="mailto:oe@gajra.com">oe@gajra.com</a>
+                        <span style="margin-top:16px; color:var(--white); font-weight:600;">+91-910-91-06195</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="large-footer-text">GAJRA GEARS</div>
+    </footer>
+
+    <script>
+        // 1. Lenis Smooth Scrolling Setup
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smooth: true,
+            smoothTouch: false
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        const easeOutExpo = (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 2. Animated Number Counters
+            const counterElements = document.querySelectorAll('.stat-number, .trust-value');
+            counterElements.forEach(el => {
+                const text = el.innerText.trim();
+                const match = text.match(/([\d,.]+)/);
+                if (match) {
+                    const numberStr = match[1].replace(/,/g, '');
+                    const targetNum = parseFloat(numberStr);
+                    if (!isNaN(targetNum)) {
+                        el.dataset.target = targetNum;
+                        el.dataset.suffix = text.replace(match[0], '');
+                        if (text !== "IATF" && text !== "Tier 1" && text !== "SQEP Silver" && !text.includes("16949") && !text.includes("14001") && !text.includes("45001")) {
+                            if (text === "2025") return; // skip expansion plan subtitle numbers
+                            if (parseInt(targetNum) > 300000) return; // skip square footage numbers 160K is normally formatted, but 315K has K
+                            el.innerText = '0' + el.dataset.suffix;
+                            el.classList.add('js-counter');
+                        }
+                    }
+                }
+            });
+
+            // 3. Image Parallax Elements
+            const parallaxImages = document.querySelectorAll('.card-img-wrapper img, .image-container img');
+
+            // 4. Staggered Word Reveal for Hero Title
+            const titleHTML = document.getElementById('h-title');
+            if (titleHTML) {
+                const titleSpans = titleHTML.querySelectorAll('span');
+                titleSpans.forEach(span => {
+                    span.classList.add('stagger-word');
+                });
+            }
+
+            // Replace standard .reveal-up with varied directions to sections
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, i) => {
+                card.classList.remove('reveal-up');
+                if (i % 2 === 0) {
+                    card.classList.add('slide-in-left');
+                } else {
+                    card.classList.add('slide-in-right');
+                }
+            });
+
+            // 5. Scroll triggers & Parallax
+            lenis.on('scroll', (e) => {
+                const scrollY = e.scroll;
+
+                // Navbar logic
+                const nav = document.getElementById('nav');
+                if (nav) {
+                    if (scrollY > 50) {
+                        nav.classList.add('scrolled');
+                    } else {
+                        nav.classList.remove('scrolled');
+                    }
+                }
+
+                // Smooth Gear Rotation (Velocity based offset + scroll)
+                const gear = document.querySelector('.bg-gear');
+                if (gear) {
+                    gear.style.transform = `rotate(${scrollY * 0.05 + e.velocity * 0.1}deg)`;
+                }
+
+                // Image Parallax 
+                parallaxImages.forEach(img => {
+                    const parent = img.parentElement;
+                    if (!parent) return;
+                    const rect = parent.getBoundingClientRect();
+                    const windowHeight = window.innerHeight;
+                    if (rect.top < windowHeight && rect.bottom > 0) {
+                        const progress = (windowHeight - rect.top) / (windowHeight + rect.height);
+                        const yPos = (progress * 20) - 10;
+                        img.style.transform = `translateY(${yPos}%) scale(1.05)`;
+                    }
+                });
+            });
+
+            // 6. Advanced Intersection Observer for Reveals and Counters
+            const observerOptions = { root: null, rootMargin: '-50px 0px', threshold: 0.1 };
+
+            let groupStagger = {};
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                const entriesIntersecting = entries.filter(e => e.isIntersecting);
+
+                entriesIntersecting.forEach((entry) => {
+                    const el = entry.target;
+                    const parentClass = el.parentElement ? el.parentElement.className : 'root';
+                    if (!groupStagger[parentClass]) groupStagger[parentClass] = 0;
+
+                    const delay = Math.min(groupStagger[parentClass] * 0.15, 0.6);
+                    el.style.transitionDelay = `${delay}s`;
+                    groupStagger[parentClass]++;
+
+                    setTimeout(() => { groupStagger[parentClass] = 0; }, 100);
+
+                    el.classList.add('in-view');
+                    obs.unobserve(el);
+
+                    // Counters start counting when in view
+                    if (el.classList.contains('js-counter') || el.querySelector('.js-counter')) {
+                        const counter = el.classList.contains('js-counter') ? el : el.querySelector('.js-counter');
+                        if (counter && counter.dataset.target) {
+                            const target = parseFloat(counter.dataset.target);
+                            const suffix = counter.dataset.suffix || '';
+                            const duration = 2000;
+                            let startTime = null;
+
+                            const animateCount = (currentTime) => {
+                                if (!startTime) startTime = currentTime;
+                                const progress = Math.min((currentTime - startTime) / duration, 1);
+                                const currentCount = target * easeOutExpo(progress);
+
+                                counter.innerText = Math.floor(currentCount) + suffix;
+
+                                if (progress < 1) {
+                                    requestAnimationFrame(animateCount);
+                                } else {
+                                    counter.innerText = target + suffix;
+                                }
+                            };
+                            setTimeout(() => {
+                                requestAnimationFrame(animateCount);
+                            }, delay * 1000 + 100);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-up, .slide-in-left, .slide-in-right, .slide-up, .stat-block, .trust-item').forEach(el => observer.observe(el));
+
+            // 7. Hero Load Sequence (Staggered perfectly)
+            setTimeout(() => {
+                const eye = document.getElementById('h-eye');
+                if (eye) {
+                    eye.style.opacity = '1';
+                    eye.style.transform = 'translateY(0)';
+                    eye.style.transition = 'opacity 0.8s var(--ease-snappy), transform 0.8s var(--ease-snappy)';
+                }
+            }, 100);
+
+            setTimeout(() => {
+                const spans = document.querySelectorAll('#h-title .stagger-word');
+                spans.forEach((span, i) => {
+                    setTimeout(() => {
+                        span.classList.add('in-view');
+                    }, i * 150);
+                });
+            }, 300);
+
+            setTimeout(() => {
+                const desc = document.getElementById('h-desc');
+                if (desc) {
+                    desc.style.opacity = '1';
+                    desc.style.transform = 'translateY(0)';
+                    desc.style.transition = 'opacity 0.8s var(--ease-snappy), transform 0.8s var(--ease-snappy)';
+                }
+            }, 700);
+
+            setTimeout(() => {
+                const actions = document.getElementById('h-actions');
+                if (actions) {
+                    actions.style.opacity = '1';
+                    actions.style.transform = 'translateY(0)';
+                    actions.style.transition = 'opacity 0.8s var(--ease-snappy), transform 0.8s var(--ease-snappy)';
+                }
+            }, 900);
+        });
+    </script>
+</body>
+
+</html>
